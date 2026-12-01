@@ -35,6 +35,10 @@ init()
 # Namely, it was defined as the negation of the quantity that now appears in the corrected article.
 # Thanks to Grant Garrison for catching this error.
 #
+# *Updated November 30, 2026.*
+# A previous version of this article did not explicitly take the interest rate to be nonnegative.
+# If the interest rate is negative, the first hitting time is not necessarily the optimal exercise time.
+#
 # ## American binary option
 #
 # A binary option is a type of option in which pays off either some fixed amount (e.g., one dollar) or nothing at all.
@@ -51,7 +55,7 @@ init()
 #     S_t = S_0 \exp\biggl( \left(r - \delta - \frac{1}{2} \sigma^2 \right) t + \sigma W_t \biggr)
 # $$
 #
-# where the initial price $S_0$ and volatility $\sigma$ are positive, the interest rate $r$ is real, and the dividend rate $\delta$ is nonnegative.
+# where the initial price $S_0$ and volatility $\sigma$ are positive, the interest rate $r$ is nonnegative, and the dividend rate $\delta$ is nonnegative.
 # $W$ is a standard [Wiener process](https://en.wikipedia.org/wiki/Wiener_process).
 #
 # Let $K$ denote the (nonnegative) strike price.
@@ -148,6 +152,7 @@ init()
 # $$
 #
 # *Proof*.
+# The case $a=0$ is immediate, so assume $a \ne 0$.
 # Denote by $F(T)$ the expression on the right-hand side of the above equation.
 # Since $\operatorname{sgn}(a) a = |a|$ and
 #
@@ -180,7 +185,7 @@ init()
 # \end{aligned}
 # $$
 #
-# The infinite horizon case ($T = \infty$) follows immediately by taking limits as $T \rightarrow \infty$ and applying the [dominated convergence theorem](https://en.wikipedia.org/wiki/Dominated_convergence_theorem):
+# The infinite horizon case ($T = \infty$) follows immediately by taking limits as $T \rightarrow \infty$ and applying the [monotone convergence theorem](https://en.wikipedia.org/wiki/Monotone_convergence_theorem#Monotone_convergence_for_non-negative_measurable_functions_(Beppo_Levi)):
 #
 # **Corollary.**
 # If $b \equiv \sqrt{\mu^2 + 2r}$ is real, then $\mathbb{E} e^{-r \tau} = e^{a \mu - |a| b}$.
