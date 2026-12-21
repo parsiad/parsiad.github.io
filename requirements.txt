@@ -1,4 +1,5 @@
 graphviz
+httpx
 matplotlib
 numba
 numpy
